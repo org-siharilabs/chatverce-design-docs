@@ -1,29 +1,44 @@
 export default function SpacingPage() {
   const spacingScale = [
-    { name: '0', value: '0px', class: 'w-0' },
-    { name: '1', value: '4px', class: 'w-1' },
-    { name: '2', value: '8px', class: 'w-2' },
-    { name: '3', value: '12px', class: 'w-3' },
-    { name: '4', value: '16px', class: 'w-4' },
-    { name: '5', value: '20px', class: 'w-5' },
-    { name: '6', value: '24px', class: 'w-6' },
-    { name: '8', value: '32px', class: 'w-8' },
-    { name: '10', value: '40px', class: 'w-10' },
-    { name: '12', value: '48px', class: 'w-12' },
-    { name: '16', value: '64px', class: 'w-16' },
-    { name: '20', value: '80px', class: 'w-20' },
-    { name: '24', value: '96px', class: 'w-24' },
+    { name: 'xs', value: '4px', tailwind: 'p-1' },
+    { name: 'sm', value: '8px', tailwind: 'p-2' },
+    { name: 'md', value: '12px', tailwind: 'p-3' },
+    { name: 'base', value: '16px', tailwind: 'p-4' },
+    { name: 'lg', value: '20px', tailwind: 'p-5' },
+    { name: 'xl', value: '24px', tailwind: 'p-6' },
+    { name: '2xl', value: '32px', tailwind: 'p-8' },
+    { name: '3xl', value: '40px', tailwind: 'p-10' },
+    { name: '4xl', value: '48px', tailwind: 'p-12' },
+  ]
+
+  const layoutDimensions = [
+    { element: 'Sidebar (collapsed)', value: '64px' },
+    { element: 'Sidebar (expanded)', value: '240px' },
+    { element: 'Top Bar', value: '64px height' },
+    { element: 'Top Bar Padding', value: '0 24px' },
+    { element: 'Main Content Padding', value: '24px 32px' },
+    { element: 'Card Padding', value: '16px' },
+    { element: 'Button Height (default)', value: '40px' },
+    { element: 'Button Height (small)', value: '32px' },
+    { element: 'Button Height (large)', value: '48px' },
+    { element: 'Input Height', value: '40px' },
+    { element: 'Icon Button', value: '36px × 36px' },
+  ]
+
+  const shadows = [
+    { name: 'Level 1', value: '0 1px 2px rgba(0, 0, 0, 0.05)', usage: 'Cards, subtle elevation' },
+    { name: 'Level 2', value: '0 2px 4px rgba(0, 0, 0, 0.06)', usage: 'Hover states, floating elements' },
+    { name: 'Level 3', value: '0 4px 6px rgba(0, 0, 0, 0.07)', usage: 'Dropdowns, popovers' },
+    { name: 'Level 4', value: '0 8px 16px rgba(0, 0, 0, 0.08)', usage: 'Modals, dialogs' },
   ]
 
   const borderRadius = [
-    { name: 'none', value: '0px', class: 'rounded-none' },
-    { name: 'sm', value: '2px', class: 'rounded-sm' },
-    { name: 'DEFAULT', value: '4px', class: 'rounded' },
-    { name: 'md', value: '6px', class: 'rounded-md' },
-    { name: 'lg', value: '8px', class: 'rounded-lg' },
-    { name: 'xl', value: '12px', class: 'rounded-xl' },
-    { name: '2xl', value: '16px', class: 'rounded-2xl' },
-    { name: 'full', value: '9999px', class: 'rounded-full' },
+    { name: 'none', value: '0px' },
+    { name: 'sm', value: '4px' },
+    { name: 'md', value: '6px' },
+    { name: 'lg', value: '8px' },
+    { name: 'xl', value: '12px' },
+    { name: 'full', value: '9999px' },
   ]
 
   return (
@@ -31,9 +46,20 @@ export default function SpacingPage() {
       <div>
         <h1 className="text-display mb-4">Spacing</h1>
         <p className="text-xl text-gray-600">
-          Our spacing system uses an 8px base grid for consistent, harmonious layouts.
+          Chatverce uses a 4px base unit grid for consistent, harmonious layouts.
         </p>
       </div>
+
+      {/* Base Unit */}
+      <section>
+        <h2 className="text-2xl font-semibold mb-6">Base Unit: 4px</h2>
+        <div className="p-6 bg-gray-50 rounded-xl">
+          <p className="text-gray-600">
+            All spacing values are multiples of 4px. This creates visual rhythm and makes it 
+            easy to maintain consistency across the interface.
+          </p>
+        </div>
+      </section>
 
       {/* Spacing Scale */}
       <section>
@@ -43,7 +69,52 @@ export default function SpacingPage() {
             <div key={space.name} className="flex items-center gap-4">
               <div className="w-16 text-sm font-mono text-gray-500">{space.name}</div>
               <div className="w-20 text-sm text-gray-600">{space.value}</div>
-              <div className={`h-4 bg-primary rounded ${space.class}`} style={{ minWidth: space.value }} />
+              <div className="w-20 text-sm text-gray-400 font-mono">{space.tailwind}</div>
+              <div 
+                className="h-4 bg-green-500 rounded" 
+                style={{ width: space.value }}
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Layout Dimensions */}
+      <section>
+        <h2 className="text-2xl font-semibold mb-6">Layout Dimensions</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b bg-gray-50">
+                <th className="text-left py-3 px-4 font-medium">Element</th>
+                <th className="text-left py-3 px-4 font-medium">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              {layoutDimensions.map((dim) => (
+                <tr key={dim.element} className="border-b">
+                  <td className="py-3 px-4">{dim.element}</td>
+                  <td className="py-3 px-4 font-mono text-gray-600">{dim.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Elevation / Shadows */}
+      <section>
+        <h2 className="text-2xl font-semibold mb-6">Elevation (Shadows)</h2>
+        <div className="grid grid-cols-4 gap-6">
+          {shadows.map((shadow) => (
+            <div key={shadow.name} className="text-center">
+              <div 
+                className="h-24 bg-white rounded-lg mb-4"
+                style={{ boxShadow: shadow.value }}
+              />
+              <p className="font-semibold">{shadow.name}</p>
+              <p className="text-xs text-gray-600 mt-1">{shadow.usage}</p>
+              <code className="text-xs text-gray-400 block mt-2 break-all">{shadow.value}</code>
             </div>
           ))}
         </div>
@@ -52,80 +123,80 @@ export default function SpacingPage() {
       {/* Border Radius */}
       <section>
         <h2 className="text-2xl font-semibold mb-6">Border Radius</h2>
-        <div className="grid grid-cols-4 gap-6">
+        <div className="grid grid-cols-6 gap-4">
           {borderRadius.map((radius) => (
             <div key={radius.name} className="text-center">
-              <div className={`w-20 h-20 bg-primary mx-auto mb-3 ${radius.class}`} />
+              <div 
+                className="w-16 h-16 bg-green-500 mx-auto mb-3"
+                style={{ borderRadius: radius.value }}
+              />
               <p className="font-medium">{radius.name}</p>
               <p className="text-sm text-gray-500">{radius.value}</p>
             </div>
           ))}
         </div>
-      </section>
-
-      {/* Grid System */}
-      <section>
-        <h2 className="text-2xl font-semibold mb-6">Grid System</h2>
-        <div className="prose max-w-none mb-6">
-          <p>Chatverce uses a 12-column grid with responsive breakpoints:</p>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b">
-                <th className="text-left py-3 px-4">Breakpoint</th>
-                <th className="text-left py-3 px-4">Min Width</th>
-                <th className="text-left py-3 px-4">Container</th>
-                <th className="text-left py-3 px-4">Columns</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b">
-                <td className="py-3 px-4 font-mono">sm</td>
-                <td className="py-3 px-4">640px</td>
-                <td className="py-3 px-4">640px</td>
-                <td className="py-3 px-4">4</td>
-              </tr>
-              <tr className="border-b">
-                <td className="py-3 px-4 font-mono">md</td>
-                <td className="py-3 px-4">768px</td>
-                <td className="py-3 px-4">768px</td>
-                <td className="py-3 px-4">8</td>
-              </tr>
-              <tr className="border-b">
-                <td className="py-3 px-4 font-mono">lg</td>
-                <td className="py-3 px-4">1024px</td>
-                <td className="py-3 px-4">1024px</td>
-                <td className="py-3 px-4">12</td>
-              </tr>
-              <tr className="border-b">
-                <td className="py-3 px-4 font-mono">xl</td>
-                <td className="py-3 px-4">1280px</td>
-                <td className="py-3 px-4">1280px</td>
-                <td className="py-3 px-4">12</td>
-              </tr>
-              <tr>
-                <td className="py-3 px-4 font-mono">2xl</td>
-                <td className="py-3 px-4">1536px</td>
-                <td className="py-3 px-4">1536px</td>
-                <td className="py-3 px-4">12</td>
-              </tr>
-            </tbody>
-          </table>
+        <div className="mt-6 p-4 bg-gray-50 rounded-lg">
+          <p className="text-sm text-gray-600">
+            <strong>Usage:</strong> Use <code className="bg-gray-200 px-1 rounded">6px</code> for buttons and inputs, 
+            <code className="bg-gray-200 px-1 rounded">8px</code> for cards and containers, 
+            <code className="bg-gray-200 px-1 rounded">12px</code> for modals, and 
+            <code className="bg-gray-200 px-1 rounded">full</code> for avatars and pills.
+          </p>
         </div>
       </section>
 
-      {/* Common Patterns */}
+      {/* Layout Backgrounds */}
       <section>
-        <h2 className="text-2xl font-semibold mb-6">Common Spacing Patterns</h2>
-        <div className="prose max-w-none">
-          <ul>
-            <li><strong>Page padding</strong> — <code>p-6</code> (24px) on mobile, <code>p-8</code> (32px) on desktop</li>
-            <li><strong>Card padding</strong> — <code>p-4</code> (16px) to <code>p-6</code> (24px)</li>
-            <li><strong>Section gaps</strong> — <code>gap-8</code> (32px) to <code>gap-12</code> (48px)</li>
-            <li><strong>Element gaps</strong> — <code>gap-2</code> (8px) to <code>gap-4</code> (16px)</li>
-            <li><strong>Inline gaps</strong> — <code>gap-1</code> (4px) to <code>gap-2</code> (8px)</li>
-          </ul>
+        <h2 className="text-2xl font-semibold mb-6">Layout Backgrounds</h2>
+        <div className="grid grid-cols-3 gap-6">
+          <div className="p-6 border rounded-xl">
+            <div className="w-full h-16 bg-white border rounded mb-3" />
+            <p className="font-medium">Sidebar / Top Bar</p>
+            <p className="text-sm text-gray-500 font-mono">#ffffff</p>
+            <p className="text-xs text-gray-600 mt-1">Border: 1px solid #e5e7eb</p>
+          </div>
+          <div className="p-6 border rounded-xl">
+            <div className="w-full h-16 rounded mb-3" style={{ backgroundColor: '#f9fafb' }} />
+            <p className="font-medium">Main Content Area</p>
+            <p className="text-sm text-gray-500 font-mono">#f9fafb</p>
+            <p className="text-xs text-gray-600 mt-1">Grey 50</p>
+          </div>
+          <div className="p-6 border rounded-xl">
+            <div className="w-full h-16 bg-white border rounded mb-3 shadow-sm" />
+            <p className="font-medium">Cards</p>
+            <p className="text-sm text-gray-500 font-mono">#ffffff</p>
+            <p className="text-xs text-gray-600 mt-1">Border + Level 1 shadow</p>
+          </div>
+        </div>
+      </section>
+
+      {/* CSS Reference */}
+      <section>
+        <h2 className="text-2xl font-semibold mb-6">CSS Reference</h2>
+        <div className="bg-gray-900 rounded-xl p-6 text-gray-100 font-mono text-sm overflow-x-auto">
+          <pre>{`/* Spacing Variables */
+--space-xs: 4px;
+--space-sm: 8px;
+--space-md: 12px;
+--space-base: 16px;
+--space-lg: 20px;
+--space-xl: 24px;
+--space-2xl: 32px;
+--space-3xl: 40px;
+--space-4xl: 48px;
+
+/* Shadows */
+--shadow-1: 0 1px 2px rgba(0, 0, 0, 0.05);
+--shadow-2: 0 2px 4px rgba(0, 0, 0, 0.06);
+--shadow-3: 0 4px 6px rgba(0, 0, 0, 0.07);
+--shadow-4: 0 8px 16px rgba(0, 0, 0, 0.08);
+
+/* Border Radius */
+--radius-sm: 4px;
+--radius-md: 6px;
+--radius-lg: 8px;
+--radius-xl: 12px;
+--radius-full: 9999px;`}</pre>
         </div>
       </section>
     </div>
