@@ -1,2 +1,2 @@
-:HL["/chatverce-design-docs/_next/static/chunks/de5eca1e3400da5f.css","style"]
-0:{"buildId":"XH6U9EnbKTENHtcGJs2Q1","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
+:HL["/chatverce-design-docs/_next/static/chunks/419b6f8c5dc3cc80.css","style"]
+0:{"buildId":"uDkUxkEVEyjA-Ra4Hk9NY","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
